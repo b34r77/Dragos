@@ -11,6 +11,15 @@ locale: ro
 media_folder: assets/files
 public_folder: /assets/files
 
+# Numele fișierelor încărcate: litere mici, fără diacritice și spații
+slug:
+  encoding: ascii
+  clean_accents: true
+media_libraries:
+  default:
+    config:
+      slugify_filename: true
+
 site_url: https://dragos.ing
 display_url: https://dragos.ing
 
@@ -59,7 +68,7 @@ collections:
             fields:
               - { name: titlu, label: Titlu, widget: string, hint: "Scris cu majuscule, ca pe site." }
               - { name: sursa, label: "Revistă / sursă", widget: string, hint: "Ex.: Ţara Bârsei - Revistă de cultură, nr. 23, Muzeul „Casa Mureşenilor” Brașov, 2025, pp. 18-28." }
-              - { name: pdf, label: "Fișier PDF", widget: file, required: false }
+              - { name: pdf, label: "Fișier PDF", widget: file, required: false, media_folder: /articole, public_folder: /articole, hint: "Denumește fișierul înainte de încărcare: an-revista-titlu-scurt.pdf (ex.: 2026-educatia-muzeala-rhytonul-de-la-poroina-mare.pdf)." }
 
       - name: documentare
         label: Documentare
