@@ -31,10 +31,10 @@ const pubItems = (pub.articole || []).map((a, i) => {
     ? `<div class="mbr-section-btn"><a class="btn btn-info display-7" href="${esc(url(a.pdf))}" target="_blank">${esc(a.buton || "Citește")}</a></div>`
     : "";
   return `      <article class="pub-item" id="articol-${i + 1}">
-        <div class="pub-an">${esc(anPub(a.sursa))}</div>
+        <div class="pub-an mbr-fonts-style display-7">${esc(anPub(a.sursa))}</div>
         <div class="pub-text">
-          <h2 class="pub-titlu">${esc(a.titlu)}</h2>
-          <p class="pub-sursa">${esc(a.sursa)}</p>
+          <h2 class="pub-titlu mbr-fonts-style display-7">${esc(a.titlu)}</h2>
+          <p class="pub-sursa mbr-fonts-style display-7">${esc(a.sursa)}</p>
         </div>
         ${btn}
       </article>`;

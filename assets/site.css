@@ -18,21 +18,21 @@
   .hero-text p { color: #555; font-size: 1rem; }
 }
 
-/* Publicații: listă compactă */
-.lista-publicatii { padding: 9rem 0 4rem; background: #fff; }
-.lista-publicatii .pub-head { margin-bottom: 2rem; }
-.lista-publicatii .pub-head h1 { font-family: 'Golos Text', sans-serif; font-weight: 600; color: #3a3d33; font-size: 2.2rem; margin: 0; }
+/* Publicații: listă (același font ca pe celelalte pagini) */
+.lista-publicatii { padding: 9rem 0 5rem; background: #fff; }
+.lista-publicatii .pub-head { margin-bottom: 2.5rem; }
+.lista-publicatii .pub-head h1 { font-family: 'Golos Text', sans-serif; font-weight: 600; color: #3a3d33; font-size: 2.4rem; margin: 0; }
 .pub-item {
-  display: flex; gap: 1.5rem; align-items: center; justify-content: space-between;
-  background: #edefeb; border-radius: 1.5rem; padding: 1.6rem 2rem; margin-bottom: 1rem;
+  display: flex; gap: 2.5rem; align-items: center; justify-content: space-between;
+  background: #edefeb; border-radius: 2rem; padding: 2.75rem 3.5rem; margin-bottom: 1.75rem;
 }
-.pub-item .pub-an { flex: 0 0 auto; font-family: 'Golos Text', sans-serif; font-weight: 600; font-size: 1.1rem; color: #a6a99c; min-width: 3.2rem; }
+.pub-item .pub-an { flex: 0 0 auto; font-weight: 600; color: #a6a99c; min-width: 3.5rem; }
 .pub-item .pub-text { flex: 1 1 auto; }
-.pub-item .pub-titlu { font-family: 'Golos Text', sans-serif; font-weight: 600; font-size: 1.05rem; color: #3a3d33; margin: 0 0 .35rem; text-transform: none; }
-.pub-item .pub-sursa { font-family: 'Inter Tight', sans-serif; font-size: .98rem; color: #555; margin: 0; }
+.pub-item .pub-titlu { font-weight: 600; color: #a6a99c; margin: 0 0 .9rem; line-height: 1.45; }
+.pub-item .pub-sursa { color: #000; margin: 0; line-height: 1.55; }
 .pub-item .btn { flex: 0 0 auto; margin: 0 !important; }
-@media (max-width: 767px) {
-  .pub-item { flex-direction: column; align-items: flex-start; padding: 1.4rem; gap: .8rem; }
+@media (max-width: 991px) {
+  .pub-item { flex-direction: column; align-items: flex-start; padding: 2rem 1.75rem; gap: 1rem; }
 }
 
 /* Banner cookie-uri: compact */
@@ -40,7 +40,6 @@
 #cookiesdirective .alert-message { margin: 0 !important; font-size: .9rem !important; }
 #cookiesdirective .mbr-section-btn .btn { padding: .3rem 1.2rem !important; }
 .pub-item .mbr-section-btn { margin: 0 !important; }
-.pub-item .pub-titlu, .pub-item .pub-sursa { line-height: 1.4; }
 @media (max-width: 767px) {
   #cookiesdirective .cookie-wrapper { flex-wrap: nowrap; width: 100% !important; }
   #cookiesdirective .alert-message { font-size: .8rem !important; text-align: left; }
