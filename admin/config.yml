@@ -1,0 +1,37 @@
+backend:
+  name: github
+  repo: b34r77/dragos
+  branch: gh-pages
+  commit_messages:
+    update: "Actualizare {{collection}}: {{slug}}"
+    uploadMedia: "Fișier încărcat: {{path}}"
+
+locale: ro
+
+media_folder: assets/files
+public_folder: /assets/files
+
+site_url: https://dragos.ing
+display_url: https://dragos.ing
+
+collections:
+  - name: pagini
+    label: Pagini
+    files:
+      - name: publicatii
+        label: Publicații
+        file: content/publicatii.json
+        format: json
+        preview_path: /publicatii
+        fields:
+          - name: articole
+            label: Articole
+            label_singular: Articol
+            widget: list
+            add_to_top: true
+            summary: "{{fields.titlu}}"
+            hint: "Ordinea de aici este ordinea de pe site. Articolele noi se adaugă sus."
+            fields:
+              - { name: titlu, label: Titlu, widget: string, hint: "Scris cu majuscule, ca pe site." }
+              - { name: sursa, label: "Revistă / sursă", widget: string, hint: "Ex.: Ţara Bârsei - Revistă de cultură, nr. 23, Muzeul „Casa Mureşenilor” Brașov, 2025, pp. 18-28." }
+              - { name: pdf, label: "Fișier PDF", widget: file, required: false }
