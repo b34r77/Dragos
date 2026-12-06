@@ -23,30 +23,28 @@ function replaceBlock(file, name, html) {
   console.log(`${file}: ${name} regenerated`);
 }
 
-// ---- Publicații ----
+// ---- Publicații (listă compactă) ----
 const pub = JSON.parse(readFileSync("content/publicatii.json", "utf8"));
-const cards = (pub.articole || []).map((a, i) => {
-  // first card sits under the menu and needs the larger top padding
-  const cls = i === 0 ? "cid-vdLsKQKGmn" : "cid-uPlMFwAzaP";
+const anPub = (t) => (String(t).match(/\b(19|20)\d{2}\b/g) || []).pop() || "";
+const pubItems = (pub.articole || []).map((a, i) => {
   const btn = a.pdf
-    ? `\n\t\t\t\t\t\t<div class="mbr-section-btn mt-4"><a class="btn btn-lg btn-info display-7" href="${esc(url(a.pdf))}" target="_blank">${esc(a.buton || "Citește")}</a></div>`
+    ? `<div class="mbr-section-btn"><a class="btn btn-info display-7" href="${esc(url(a.pdf))}" target="_blank">${esc(a.buton || "Citește")}</a></div>`
     : "";
-  return `<section data-bs-version="5.1" class="start article6 ${cls}" id="articol-${i + 1}">
-	<div class="container">
-		<div class="row justify-content-center">
-			<div class="card col-md-12 col-lg-12">
-				<div class="card-wrapper">
-					<div class="card-box align-left">
-						<h4 class="card-title mbr-fonts-style display-7"><strong>${esc(a.titlu)}</strong></h4>
-						<p class="mbr-text mbr-fonts-style mt-4 display-7">${esc(a.sursa)}</p>${btn}
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-</section>`;
+  return `      <article class="pub-item" id="articol-${i + 1}">
+        <div class="pub-an">${esc(anPub(a.sursa))}</div>
+        <div class="pub-text">
+          <h2 class="pub-titlu">${esc(a.titlu)}</h2>
+          <p class="pub-sursa">${esc(a.sursa)}</p>
+        </div>
+        ${btn}
+      </article>`;
 });
-replaceBlock("publicatii.html", "PUBLICATII", cards.join("\n\n"));
+replaceBlock("publicatii.html", "PUBLICATII", `<section data-bs-version="5.1" class="lista-publicatii" id="publicatii">
+  <div class="container">
+    <div class="pub-head"><h1>${esc(pub.titlu_pagina || "Publicații și articole")}</h1></div>
+${pubItems.join("\n")}
+  </div>
+</section>`);
 
 // ---- Video pages (documentare, călătorii) ----
 const ytId = (u = "") => {
@@ -118,7 +116,11 @@ const rich = (t = "") =>
     .replace(/\n/g, "<br>");
 const home = JSON.parse(readFileSync("content/acasa.json", "utf8"));
 replaceBlock("index.html", "ACASA_COPERTA", `    <div class="image-block m-auto">
-        <img src="${esc(url(home.imagine_coperta))}" alt="Dragoș Marinescu">
+        <img src="${esc(url(home.imagine_coperta))}" alt="${esc(home.titlu || "Dragoș Marinescu")}">
+        <div class="hero-text">
+            <h1>${esc(home.titlu || "")}</h1>
+            ${home.subtitlu ? `<p>${esc(home.subtitlu)}</p>` : ""}
+        </div>
     </div>`);
 const tags = esc(home.hashtaguri || "");
 const ticker = `<div class="item display-1" data-linewords="${tags}" data-direction="-1" data-speed="0.01">${tags}</div>`;

@@ -1,0 +1,47 @@
+/* Ajustări peste tema Mobirise (dragos.ing) */
+
+/* Meniu: pagina curentă */
+.menu3 .nav-link.active { color: #3a3d33 !important; font-weight: 600; }
+
+/* Prima pagină: numele și funcția peste fotografie (în dreapta, pe fundalul întunecat) */
+.image03 .image-block { position: relative; }
+.hero-text {
+  position: absolute; right: 6%; top: 32%; max-width: 34rem;
+  color: #fff; text-align: right; pointer-events: none;
+  text-shadow: 0 2px 18px rgba(0,0,0,.55);
+}
+.hero-text h1 { font-family: 'Golos Text', sans-serif; font-weight: 600; font-size: clamp(2rem, 4.6vw, 3.6rem); line-height: 1.1; margin: 0 0 .8rem; color: #fff; }
+.hero-text p { font-family: 'Inter Tight', sans-serif; font-size: clamp(1rem, 1.6vw, 1.3rem); line-height: 1.45; margin: 0; color: rgba(255,255,255,.95); }
+@media (max-width: 767px) {
+  .hero-text { position: static; max-width: none; text-align: left; color: #3a3d33; text-shadow: none; padding: 1.5rem 1.25rem 0; }
+  .hero-text h1 { color: #3a3d33; font-size: 2rem; }
+  .hero-text p { color: #555; font-size: 1rem; }
+}
+
+/* Publicații: listă compactă */
+.lista-publicatii { padding: 9rem 0 4rem; background: #fff; }
+.lista-publicatii .pub-head { margin-bottom: 2rem; }
+.lista-publicatii .pub-head h1 { font-family: 'Golos Text', sans-serif; font-weight: 600; color: #3a3d33; font-size: 2.2rem; margin: 0; }
+.pub-item {
+  display: flex; gap: 1.5rem; align-items: center; justify-content: space-between;
+  background: #edefeb; border-radius: 1.5rem; padding: 1.6rem 2rem; margin-bottom: 1rem;
+}
+.pub-item .pub-an { flex: 0 0 auto; font-family: 'Golos Text', sans-serif; font-weight: 600; font-size: 1.1rem; color: #a6a99c; min-width: 3.2rem; }
+.pub-item .pub-text { flex: 1 1 auto; }
+.pub-item .pub-titlu { font-family: 'Golos Text', sans-serif; font-weight: 600; font-size: 1.05rem; color: #3a3d33; margin: 0 0 .35rem; text-transform: none; }
+.pub-item .pub-sursa { font-family: 'Inter Tight', sans-serif; font-size: .98rem; color: #555; margin: 0; }
+.pub-item .btn { flex: 0 0 auto; margin: 0 !important; }
+@media (max-width: 767px) {
+  .pub-item { flex-direction: column; align-items: flex-start; padding: 1.4rem; gap: .8rem; }
+}
+
+/* Banner cookie-uri: compact */
+#cookiesdirective .cookie-wrapper { display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; padding: .5rem 1rem !important; }
+#cookiesdirective .alert-message { margin: 0 !important; font-size: .9rem !important; }
+#cookiesdirective .mbr-section-btn .btn { padding: .3rem 1.2rem !important; }
+.pub-item .mbr-section-btn { margin: 0 !important; }
+.pub-item .pub-titlu, .pub-item .pub-sursa { line-height: 1.4; }
+@media (max-width: 767px) {
+  #cookiesdirective .cookie-wrapper { flex-wrap: nowrap; width: 100% !important; }
+  #cookiesdirective .alert-message { font-size: .8rem !important; text-align: left; }
+}
