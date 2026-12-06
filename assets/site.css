@@ -45,3 +45,17 @@
   #cookiesdirective .cookie-wrapper { flex-wrap: nowrap; width: 100% !important; }
   #cookiesdirective .alert-message { font-size: .8rem !important; text-align: left; }
 }
+.pub-item .btn { white-space: nowrap; }
+.menu3 .navbar .navbar-nav { flex-wrap: nowrap !important; }
+.menu3 .nav-item, .menu3 .nav-link { white-space: nowrap; }
+@media (min-width: 992px) and (max-width: 1199px) {
+  .menu3 .nav-link { padding-left: .45rem !important; padding-right: .45rem !important; margin: 0 !important; }
+}
+
+/* Meniu pe desktop: semnătura în stânga, linkurile în dreapta */
+@media (min-width: 992px) {
+  .menu3 .navbar-brand { width: auto !important; }
+  .menu3 .navbar-logo { position: static !important; transform: none !important; padding-left: 1rem; }
+  .menu3 .navbar-collapse { justify-content: flex-end !important; }
+  .menu3 .navbar .navbar-nav { max-width: none !important; margin-left: auto !important; margin-right: 1rem !important; }
+}
