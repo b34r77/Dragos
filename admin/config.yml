@@ -34,6 +34,8 @@ collections:
         preview_path: /
         fields:
           - { name: imagine_coperta, label: "Imaginea mare de sus", widget: image, media_folder: /assets/images, public_folder: /assets/images }
+          - { name: titlu, label: "Numele de pe fotografie", widget: string }
+          - { name: subtitlu, label: "Rândul de sub nume", widget: string, required: false }
           - { name: hashtaguri, label: "Banda cu hashtag-uri", widget: text, hint: "Hashtag-urile care defilează pe bandă, separate prin spațiu." }
           - name: carduri
             label: "Cele trei carduri (Portofoliu)"
