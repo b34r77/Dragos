@@ -35,3 +35,49 @@ collections:
               - { name: titlu, label: Titlu, widget: string, hint: "Scris cu majuscule, ca pe site." }
               - { name: sursa, label: "Revistă / sursă", widget: string, hint: "Ex.: Ţara Bârsei - Revistă de cultură, nr. 23, Muzeul „Casa Mureşenilor” Brașov, 2025, pp. 18-28." }
               - { name: pdf, label: "Fișier PDF", widget: file, required: false }
+
+      - name: documentare
+        label: Documentare
+        file: content/documentare.json
+        format: json
+        preview_path: /documentare
+        fields:
+          - name: categorii
+            label: Categorii
+            label_singular: Categorie
+            widget: list
+            summary: "{{fields.nume}}"
+            fields:
+              - { name: nume, label: "Titlul categoriei", widget: string }
+              - name: filme
+                label: Filme
+                label_singular: Film
+                widget: list
+                add_to_top: true
+                summary: "{{fields.titlu}}"
+                hint: "Ordinea de aici este ordinea de pe site. Filmele noi se adaugă sus."
+                fields:
+                  - { name: titlu, label: Titlu, widget: string }
+                  - { name: subtitlu, label: "Subtitlu (rândul al doilea, opțional)", widget: string, required: false }
+                  - { name: descriere, label: Descriere, widget: text, hint: "Un rând liber între paragrafe. Pentru cursiv: *text*." }
+                  - { name: youtube, label: "Link YouTube", widget: string, hint: "Linkul videoclipului de pe YouTube." }
+                  - { name: link, label: "Link „Află mai multe” (opțional)", widget: string, required: false, hint: "Ex.: postarea de pe Facebook. Gol = fără buton." }
+
+      - name: calatorii
+        label: Călătorii
+        file: content/calatorii.json
+        format: json
+        preview_path: /calatorii
+        fields:
+          - name: videoclipuri
+            label: Videoclipuri
+            label_singular: Videoclip
+            widget: list
+            add_to_top: true
+            summary: "{{fields.titlu}}"
+            hint: "Ordinea de aici este ordinea de pe site. Videoclipurile noi se adaugă sus."
+            fields:
+              - { name: titlu, label: Titlu, widget: string, hint: "Ex.: Vizită în Londra, cu Dragoș" }
+              - { name: descriere, label: Descriere, widget: text, hint: "Un rând liber între paragrafe. Pentru cursiv: *text*." }
+              - { name: youtube, label: "Link YouTube", widget: string }
+              - { name: link, label: "Link „Află mai multe” (opțional)", widget: string, required: false }

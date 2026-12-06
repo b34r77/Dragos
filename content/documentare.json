@@ -1,0 +1,53 @@
+{
+  "categorii": [
+    {
+      "nume": "Filme documentare istorice",
+      "filme": [
+        {
+          "titlu": "Brâncuși - 150 de ani",
+          "subtitlu": "Triada Conceptuală: Iubire, Zbor, Infinit.",
+          "descriere": "Film documentar realizat în anul 2026 cu ocazia împlinirii a 150 de ani de la nașterea lui Constantin Brâncuși, cu sprijinul Muzeului Regiunii Porților de Fier, și prezentat în premieră de Ziua Brâncuși.\n\nTextul narat în film este o adaptare realizată de mine după materialul documentar conceput de colega mea, Alexandra Preda.\n\nDocumentarul explorează universul simbolic al operei brâncușiene, urmărind triada fundamentală care i-a definit creația: iubirea, zborul și infinitul.",
+          "youtube": "https://www.youtube.com/watch?v=oTC4VFo3BU4"
+        },
+        {
+          "titlu": "Orașul Dunării: Drobeta-Turnu Severin",
+          "subtitlu": "în secolele 18 - 20",
+          "descriere": "Film documentar, realizat în anul 2025 cu sprijinul Muzeului Regiunii Porților de Fier și prezentat în premieră în cadrul sesiunii ştiinţifice de comunicări „*Ţara Bârsei, ediţia XXIII: Cultură și civilizație - secolele XVIII-XX*\", desfășurată la Muzeului Casa Mureșenilor, Brașov.\n\nFilmul explorează evoluția orașului prin prisma transformărilor istorice, sociale și economice, punând în lumină continuitatea patrimoniului cultural și spiritul de reziliență al acestuia.",
+          "youtube": "https://www.youtube.com/watch?v=V8Fkt3Qx268",
+          "link": "https://www.facebook.com/dragosmarinescu89/posts/pfbid0NqfEFTr9AuZsCiK2P8Ghb2vzKDiGbnC4KqvUXMcRQwr2wvqAEGqDJoh1fgcjtYYVl"
+        },
+        {
+          "titlu": "Alice Voinescu: Pionieratul Feminin",
+          "subtitlu": "în Filozofia Europeană",
+          "descriere": "Film documentar, realizat în anul 2024 cu sprijinul Muzeului Regiunii Porților de Fier și prezentat în premieră în cadrul sesiunii ştiinţifice de comunicări „*Ţara Bârsei, ediţia XXII: Cultură și civilizație - secolele XVIII-XX, Istoria la feminin*\" desfășurată la Muzeului Casa Mureșenilor, Brașov.\n\nFilmul reprezintă o fereastră spre viața și opera acestei personalități excepționale mehedințene, precum și o reflectare asupra impactului avut în filozofia europeana de la începutul secolului XIX.",
+          "youtube": "https://www.youtube.com/watch?v=AFnZqoev3iQ",
+          "link": "https://www.facebook.com/dragosmarinescu89/posts/pfbid02f5GXKeGp9E74obh8ddbEFfbFkWombgeabzTr431XCpeiRxeDARHZrQQJifgyWiDvl?rdid=xGrQ9fHLjxUVYzDX#"
+        },
+        {
+          "titlu": "Învingând întunericul - Povestea electrificării",
+          "subtitlu": "în județul Mehedinți",
+          "descriere": "Film documentar, realizat în anul 2023 cu sprijinul Muzeului Regiunii Porților de Fier și prezentat în premieră în cadrul sesiunii ştiinţifice de comunicări „Ţara Bârsei, ediţia XXI” desfășurată la Muzeului Casa Mureșenilor, Brașov.\n\nFilmul prezintă istoria iluminatului public și a producției de energie electrică în Drobeta-Turnu Severin și județul Mehedinți, de la mijlocul secolului al XIX-lea până la sfârșitul secolului al XX-lea. Este ilustrat modul în care diferite tehnologii și surse de energie, de la lumânări, lămpi cu ulei, lămpi cu gaz până la generatoarele diesel și hidrocentralele de pe Dunăre.",
+          "youtube": "https://www.youtube.com/watch?v=w0D18pvC_gg",
+          "link": "https://www.facebook.com/dragosmarinescu89/posts/pfbid0PFgkU3tZQkLSLgXjGeYSAetdru7J9DZEk7iqK8L4ayXjX9mCPeQCKv7VmzxH3DELl?rdid=OzQDPqwl66E9fN7u#"
+        }
+      ]
+    },
+    {
+      "nume": "Filme documentare științifice",
+      "filme": [
+        {
+          "titlu": "Costumul lunar Apollo 11",
+          "subtitlu": "",
+          "descriere": "Documentar științific, realizat în anul 2024 pentru Planetariul Muzeului Regiunii Porților de Fier.\n\nFilmul prezintă evoluția și caracteristicile costumului spațial A7L, esențial pentru protecția astronauților în misiunile Apollo, evidențiind inovațiile tehnologice care au permis explorarea Lunii.\n\nFilmul complet, în format 3D, poate fi vizionat la cerere, în cadrul Planetariului muzeului.",
+          "youtube": "https://www.youtube.com/watch?v=4mH6eAlAJPM"
+        },
+        {
+          "titlu": "Planete, mituri și zei",
+          "subtitlu": "",
+          "descriere": "Documentar științific, realizat în anul 2024 pentru Planetariul Muzeului Regiunii Porților de Fier.\n\nFilmul „Planete, mituri și zei” explorează legătura fascinantă dintre astronomie și mitologie, dezvăluind cum numele planetelor din sistemul solar reflectă zeități greco-romane și cum aceste influențe culturale continuă să modeleze știința și societatea modernă.\n\nFilmul complet, în format 3D, poate fi vizionat la cerere, în cadrul Planetariului muzeului.",
+          "youtube": "https://www.youtube.com/watch?v=Qrxtlh8i6p4"
+        }
+      ]
+    }
+  ]
+}
