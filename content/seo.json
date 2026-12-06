@@ -1,0 +1,39 @@
+{
+  "nume": "Dragoș Marinescu",
+  "functie": "Inginer și creator de conținut cultural",
+  "institutie": "Muzeul Regiunii Porților de Fier",
+  "institutie_url": "https://www.muzeulregiuniiportilordefier.ro/",
+  "oras": "Drobeta-Turnu Severin",
+  "imagine": "/assets/images/og-dragos.jpg",
+  "profiluri": [
+    "https://www.facebook.com/dragosmarinescu89"
+  ],
+  "pagini": [
+    {
+      "fisier": "index.html",
+      "titlu": "Dragoș Marinescu – inginer și creator de conținut cultural",
+      "descriere": "Inginer la Muzeul Regiunii Porților de Fier din Drobeta-Turnu Severin. Filme documentare, publicații științifice și proiecte de digitalizare a patrimoniului."
+    },
+    {
+      "fisier": "publicatii.html",
+      "titlu": "Publicații și articole – Dragoș Marinescu",
+      "descriere": "Articole științifice despre patrimoniu, istorie locală și tehnologii digitale în muzee, publicate în Ţara Bârsei, MediCult, Drobeta și alte reviste. Disponibile integral în PDF."
+    },
+    {
+      "fisier": "documentare.html",
+      "titlu": "Filme documentare – Dragoș Marinescu",
+      "descriere": "Documentare istorice și științifice realizate cu sprijinul Muzeului Regiunii Porților de Fier: Brâncuși, Drobeta-Turnu Severin, Alice Voinescu, electrificarea Mehedințiului, planetariu."
+    },
+    {
+      "fisier": "calatorii.html",
+      "titlu": "Vizită cu Dragoș – vlog-uri de călătorie",
+      "descriere": "Seria „Vizită în…, cu Dragoș”: orașe, cetăți și mănăstiri din România și din străinătate, prezentate prin istoria și cultura lor."
+    },
+    {
+      "fisier": "pastiladecultura.html",
+      "titlu": "Pastila de Cultură – Dragoș Marinescu",
+      "descriere": "Pastila de Cultură – serie de scurtmetraje documentare realizate la Muzeul Regiunii Porților de Fier din 2021 până în prezent.",
+      "ascunsa": true
+    }
+  ]
+}

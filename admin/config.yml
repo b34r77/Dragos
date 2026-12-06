@@ -115,3 +115,28 @@ collections:
               - { name: descriere, label: Descriere, widget: text, hint: "Un rând liber între paragrafe. Pentru cursiv: *text*." }
               - { name: youtube, label: "Link YouTube", widget: string }
               - { name: link, label: "Link „Află mai multe” (opțional)", widget: string, required: false }
+
+      - name: seo
+        label: "SEO (Google și Facebook)"
+        file: content/seo.json
+        format: json
+        fields:
+          - { name: nume, label: Nume, widget: string }
+          - { name: functie, label: "Funcție / descriere scurtă", widget: string }
+          - { name: institutie, label: Instituție, widget: string }
+          - { name: institutie_url, label: "Site-ul instituției", widget: string }
+          - { name: oras, label: Oraș, widget: string }
+          - { name: imagine, label: "Imagine pentru previzualizări (1200×630)", widget: image, media_folder: /assets/images, public_folder: /assets/images, hint: "Apare când cineva distribuie un link spre site pe Facebook, WhatsApp etc." }
+          - { name: profiluri, label: "Profiluri (Facebook, YouTube, LinkedIn...)", widget: list, field: { name: url, label: Link, widget: string } }
+          - name: pagini
+            label: Pagini
+            widget: list
+            allow_add: false
+            allow_remove: false
+            allow_reorder: false
+            summary: "{{fields.titlu}}"
+            fields:
+              - { name: fisier, label: Fișier, widget: hidden }
+              - { name: titlu, label: "Titlu (în Google și pe tab)", widget: string, hint: "Ideal sub 60 de caractere." }
+              - { name: descriere, label: "Descriere (sub titlu, în Google)", widget: text, hint: "Ideal 120–160 de caractere." }
+              - { name: ascunsa, label: "Ascunsă din Google", widget: boolean, required: false, default: false }

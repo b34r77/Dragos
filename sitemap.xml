@@ -1,17 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-	<url>
-		<loc>http://dragos.ing/index.html</loc>
-	</url>
-	<url>
-		<loc>http://dragos.ing/publicatii.html</loc>
-	</url>
-	<url>
-		<loc>http://dragos.ing/documentare.html</loc>
-	</url>
-	<url>
-		<loc>http://dragos.ing/calatorii.html</loc>
-	</url>
-	<url>
-		<loc>http://dragos.ing/pastiladecultura.html</loc>
-	</url>
+  <url><loc>https://dragos.ing/</loc></url>
+  <url><loc>https://dragos.ing/publicatii</loc></url>
+  <url><loc>https://dragos.ing/documentare</loc></url>
+  <url><loc>https://dragos.ing/calatorii</loc></url>
 </urlset>

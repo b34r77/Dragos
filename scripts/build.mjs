@@ -170,3 +170,76 @@ for (const f of ["index.html", "publicatii.html", "documentare.html", "calatorii
   const out = src.replace(/© Copyright \d{4}/g, `© Copyright ${year}`);
   if (out !== src) writeFileSync(f, out);
 }
+
+// ---- SEO: titluri, descrieri, previzualizări, date structurate, sitemap ----
+const seo = JSON.parse(readFileSync("content/seo.json", "utf8"));
+const SITE = "https://dragos.ing";
+const abs = (p = "") => (/^https?:\/\//.test(p) ? p : SITE + "/" + String(p).replace(/^\/+/, ""));
+const pageUrl = (f) => (f === "index.html" ? SITE + "/" : SITE + "/" + f.replace(/\.html$/, ""));
+const plain = (t = "") => String(t).replace(/\*\*?([^*]+)\*\*?/g, "$1");
+const person = {
+  "@type": "Person",
+  "@id": SITE + "/#dragos",
+  name: seo.nume,
+  jobTitle: seo.functie,
+  url: SITE + "/",
+  image: abs(seo.imagine),
+  worksFor: { "@type": "Organization", name: seo.institutie, url: seo.institutie_url },
+  address: { "@type": "PostalAddress", addressLocality: seo.oras, addressCountry: "RO" },
+  ...(seo.profiluri?.length ? { sameAs: seo.profiluri } : {}),
+};
+const pubYear = (t) => (String(t).match(/\b(19|20)\d{2}\b/g) || []).pop();
+const videoLd = (v) => ({
+  "@type": "VideoObject",
+  name: [v.titlu, v.subtitlu].filter(Boolean).join(" "),
+  description: plain(v.descriere).slice(0, 500),
+  thumbnailUrl: `https://i.ytimg.com/vi/${ytId(v.youtube)}/hqdefault.jpg`,
+  embedUrl: `https://www.youtube.com/embed/${ytId(v.youtube)}`,
+  contentUrl: `https://www.youtube.com/watch?v=${ytId(v.youtube)}`,
+  creator: { "@id": SITE + "/#dragos" },
+});
+const extraLd = {
+  "index.html": [{ "@type": "WebSite", name: seo.nume, url: SITE + "/", inLanguage: "ro" }],
+  "publicatii.html": (pub.articole || []).map((a) => ({
+    "@type": "ScholarlyArticle",
+    headline: a.titlu,
+    description: a.sursa,
+    author: { "@id": SITE + "/#dragos" },
+    ...(pubYear(a.sursa) ? { datePublished: pubYear(a.sursa) } : {}),
+    ...(a.pdf ? { url: abs(a.pdf), encodingFormat: "application/pdf" } : {}),
+  })),
+  "documentare.html": (doc.categorii || []).flatMap((c) => (c.filme || []).map(videoLd)),
+  "calatorii.html": (cal.videoclipuri || []).map(videoLd),
+};
+const sitemap = [];
+for (const p of seo.pagini || []) {
+  const u = pageUrl(p.fisier);
+  const img = abs(seo.imagine);
+  const ld = { "@context": "https://schema.org", "@graph": [person, ...(extraLd[p.fisier] || [])] };
+  const head = `<title>${esc(p.titlu)}</title>
+  <meta name="description" content="${esc(p.descriere)}">
+  <link rel="canonical" href="${u}">${p.ascunsa ? '\n  <meta name="robots" content="noindex">' : ""}
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ro_RO">
+  <meta property="og:site_name" content="${esc(seo.nume)}">
+  <meta property="og:title" content="${esc(p.titlu)}">
+  <meta property="og:description" content="${esc(p.descriere)}">
+  <meta property="og:url" content="${u}">
+  <meta property="og:image" content="${img}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`;
+  replaceBlock(p.fisier, "SEO", head);
+  if (!p.ascunsa) sitemap.push(`  <url><loc>${u}</loc></url>`);
+}
+writeFileSync("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemap.join("\n")}
+</urlset>
+`);
+writeFileSync("robots.txt", `User-agent: *
+Disallow: /admin/
+
+Sitemap: ${SITE}/sitemap.xml
+`);
