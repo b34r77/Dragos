@@ -1,0 +1,27 @@
+{
+  "imagine_coperta": "/assets/images/blur-4.webp",
+  "hashtaguri": "#Tehnologie #FilmeDocumentare #DesignGrafic #Cercetare #Muzeu #Istorie #Știință #Spațiu #EditareVideo #Montaj #PatrimoniuCultural #Digitalizare #Expoziții #Publicații #Astronomie #Inginerie #Educație #Inovație #Restaurare #Multimedia #ProiecteCulturale #ArhivareDigitală #StorytellingVizual #Planetariu #ArteVizuale #Interactivitate #RealitateAugmentată #ComunicareDigitală #Creativitate",
+  "carduri": [
+    {
+      "rand1": "Filme",
+      "rand2": "Documentare",
+      "imagine": "/assets/images/sequence-01.00-13-43-19.still016.webp",
+      "pagina": "documentare.html"
+    },
+    {
+      "rand1": "Publicații",
+      "rand2": "și articole",
+      "imagine": "/assets/images/490111732-24228746980047739-4005689498242752454-n-1.webp",
+      "pagina": "publicatii.html"
+    },
+    {
+      "rand1": "Vlog-uri",
+      "rand2": "de călătorie",
+      "imagine": "/assets/images/mbr-1.webp",
+      "pagina": "calatorii.html"
+    }
+  ],
+  "imagine_prezentare": "/assets/images/centru-portile-de-fier-3.webp",
+  "prezentare": "Sunt **inginer** și **creator de conținut**, pasionat de tehnologie, cultură și istorie.\n\nLucrez la **Muzeul Regiunii Porților de Fier** din Drobeta-Turnu Severin încă din anul 2016, unde explorez modul în care digitalizarea poate îmbogăți experiențele culturale și poate susține noi forme de expresie artistică. Asigur suportul tehnic informatic și digital pentru desfășurarea evenimentelor, pentru expozițiile muzeului și în cadrul proiectelor culturale.\n\n**Realizez studii** legate de patrimoniul material și imaterial, de evoluția regiunii și de diverse teme culturale, istorice și naturale. Aceste cercetări fundamentează producția de filme documentare, articole științifice și proiecte de promovare a patrimoniului prin mijloace digitale și educaționale.\n\n**Sunt coordonator tehnic** în mai multe proiecte culturale organizate de muzeu, precum MUZE-ale Romilor (2022), Rituri și ritualuri în comunităţile românești de dincolo de Dunăre (2023) și Pastila de Cultură, din anul 2021 până în prezent - o serie de scurtmetraje documentare realizate individual sau în colaborare cu colegii mei.\n\nÎn paralel, mă ocup de implementarea de **soluții** tehnice, administrarea rețelelor IT, realizarea de materiale grafice și montaj video, contribuind la crearea unor instrumente moderne de valorificare a patrimoniului local.\n\nPrin documentare, **design digital** și **publicații științifice**, îmbin tradiția cu inovația, contribuind la păstrarea istoriei și promovarea culturii prin mijloace moderne.\n\n#Tehnologie #FilmeDocumentare #DesignGrafic #Cercetare #Muzeu #Istorie #Știință #Creativitate #PatrimoniuCultural #Digitalizare",
+  "titlu_contact": "Scrie-mi un mesaj"
+}

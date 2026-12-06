@@ -18,6 +18,31 @@ collections:
   - name: pagini
     label: Pagini
     files:
+      - name: acasa
+        label: Acasă
+        file: content/acasa.json
+        format: json
+        preview_path: /
+        fields:
+          - { name: imagine_coperta, label: "Imaginea mare de sus", widget: image, media_folder: /assets/images, public_folder: /assets/images }
+          - { name: hashtaguri, label: "Banda cu hashtag-uri", widget: text, hint: "Hashtag-urile care defilează pe bandă, separate prin spațiu." }
+          - name: carduri
+            label: "Cele trei carduri (Portofoliu)"
+            label_singular: Card
+            widget: list
+            allow_add: false
+            allow_remove: false
+            allow_reorder: false
+            summary: "{{fields.rand1}} {{fields.rand2}}"
+            fields:
+              - { name: rand1, label: "Rândul 1", widget: string }
+              - { name: rand2, label: "Rândul 2", widget: string }
+              - { name: imagine, label: Imagine, widget: image, media_folder: /assets/images, public_folder: /assets/images }
+              - { name: pagina, label: Pagina, widget: hidden }
+          - { name: imagine_prezentare, label: "Imaginea de lângă prezentare", widget: image, media_folder: /assets/images, public_folder: /assets/images }
+          - { name: prezentare, label: "Textul de prezentare", widget: text, hint: "Un rând liber între paragrafe. **text** = îngroșat, *text* = cursiv." }
+          - { name: titlu_contact, label: "Titlul formularului de contact", widget: string }
+
       - name: publicatii
         label: Publicații
         file: content/publicatii.json

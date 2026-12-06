@@ -109,3 +109,64 @@ const calOut = (cal.videoclipuri || []).map((v, i) =>
   videoSection({ cls: i % 2 ? "cid-uR5MQ63zTO" : "cid-uR5ME3xLHB", id: `calatorie-${i + 1}`, heading: "", titleHtml: `<strong>${esc(v.titlu)}</strong>`, titleSize: 2, desc: v.descriere, video: v.youtube, col: 7, link: v.link })
 );
 replaceBlock("calatorii.html", "CALATORII", calOut.join("\n\n"));
+
+// ---- Acasă (home page) ----
+const rich = (t = "") =>
+  esc(String(t).trim()).replace(/\r/g, "")
+    .replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*([^*\n]+)\*/g, "<em>$1</em>")
+    .replace(/\n/g, "<br>");
+const home = JSON.parse(readFileSync("content/acasa.json", "utf8"));
+replaceBlock("index.html", "ACASA_COPERTA", `    <div class="image-block m-auto">
+        <img src="${esc(url(home.imagine_coperta))}" alt="Dragoș Marinescu">
+    </div>`);
+const tags = esc(home.hashtaguri || "");
+const ticker = `<div class="item display-1" data-linewords="${tags}" data-direction="-1" data-speed="0.01">${tags}</div>`;
+replaceBlock("index.html", "ACASA_HASHTAGURI", `  <div class="container-fluid">
+      <div class="loop-container">
+        ${ticker}
+        ${ticker}
+      </div>
+  </div>`);
+const pages = ["documentare.html", "publicatii.html", "calatorii.html"];
+const cardsHtml = (home.carduri || []).map((c, i) => `      <div class="item features-without-image col-12 col-lg-4">
+        <div class="item-wrapper">
+          <div class="img-wrapper">
+            <img src="${esc(url(c.imagine))}" alt="${esc(c.rand1 + " " + c.rand2)}">
+          </div>
+          <div class="card-box align-center">
+            <p class="mbr-text mbr-fonts-style mb-4 display-7"><br><strong>${esc(c.rand1)}</strong><br><strong>${esc(c.rand2)}</strong></p>
+            <div class="mbr-section-btn mt-3"><a class="btn btn-info display-7" href="${esc(c.pagina || pages[i] || "#")}">${esc(c.buton || "Descoperă")}</a></div>
+          </div>
+        </div>
+      </div>`).join("\n");
+replaceBlock("index.html", "ACASA_CARDURI", `  <div class="container-fluid">
+    <div class="row justify-content-center">
+      <div class="col-12 content-head">
+      </div>
+    </div>
+    <div class="row">
+${cardsHtml}
+    </div>
+  </div>`);
+replaceBlock("index.html", "ACASA_PREZENTARE", `    <div class="container-fluid">
+        <div class="row ">
+            <div class="col-12 col-lg-6">
+                <div class="image-wrapper mb-4">
+                    <img class="w-100" src="${esc(url(home.imagine_prezentare))}" alt="Dragoș Marinescu">
+                </div>
+            </div>
+            <div class="col-12 col-lg">
+                <p class="mbr-side-description mbr-fonts-style mb-0 align-center display-7">${rich(home.prezentare)}</p>
+            </div>
+        </div>
+    </div>`);
+replaceBlock("index.html", "ACASA_CONTACT", `<strong>${esc(home.titlu_contact || "Scrie-mi un mesaj")}</strong><br><strong><br></strong>`);
+
+// ---- Footer year on every page ----
+const year = new Date().getFullYear();
+for (const f of ["index.html", "publicatii.html", "documentare.html", "calatorii.html", "pastiladecultura.html"]) {
+  const src = readFileSync(f, "utf8");
+  const out = src.replace(/© Copyright \d{4}/g, `© Copyright ${year}`);
+  if (out !== src) writeFileSync(f, out);
+}
